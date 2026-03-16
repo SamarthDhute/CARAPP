@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id ="Car" class="com.samarth.Car">
+        <property name="battery" ref="Bat"/>
+
+        <property name="tyres" >
+            <list>
+                <ref bean="Ty1"/>
+                <ref bean="Ty2"/>
+                <ref bean="Tyl3"/>
+                <ref bean="Tyl4"/>
+            </list>
+        </property>
+
+        <property name="engine" ref="PetrolEngine"/>
+
+    </bean>
+
+    <bean id="Bat" class="com.samarth.Battery"/>
+
+    <bean id="Ty1" class="com.samarth.TubeTyre"/>
+    <bean id="Ty2" class="com.samarth.TubeTyre"/>
+    <bean id="Ty3" class="com.samarth.TubeTyre"/>
+    <bean id="Ty4" class="com.samarth.TubeTyre"/>
+
+    <bean id="Tyl1" class="com.samarth.TubelessTyre"/>
+    <bean id="Tyl2" class="com.samarth.TubelessTyre"/>
+    <bean id="Tyl3" class="com.samarth.TubelessTyre"/>
+    <bean id="Tyl4" class="com.samarth.TubelessTyre"/>
+
+    <bean id="PetrolEngine" class="com.samarth.PetrolEngine"/>
+    <bean id="DiselEngine" class="com.samarth.DiselEngine"/>
+
+</beans>
